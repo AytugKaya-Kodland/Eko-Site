@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
+  <meta name="description" content="Günlük İşlerin karbon etkisini keşfet. Eko Aİ ile karbon ayak izini hesapla ve daha sürdürülebilir Gelecek Seçeneklerini Gör!">
+  <title>{% block title %}Eko — Küçük adımlar, daha iyi bir gelecek{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Eko ana sayfa"><span class="brand-mark">e</span><span>eko<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Ana menü">
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Hesaplayıcı</a>
+      <a href="{{ url_for('guide') }}" class="{% if request.endpoint == 'guide' %}active{% endif %}">Sürdürülebilir yaşam</a>
+      <a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">Hakkımızda</a>
+    </nav>
+    <a class="header-cta" href="{{ url_for('index') }}#hesapla">Hemen hesapla <span>↗</span></a>
+  </header>
+  <main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><a class="brand footer-brand" href="{{ url_for('index') }}"><span class="brand-mark">e</span><span>eko<span class="brand-dot">.</span></span></a><span>Gezegen için daha bilinçli seçimler.</span><span>© 2026 Eko · Bir öğrenme projesi</span></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+#!/Users/kaya/Documents/Codex/2026-12-14/eko-hesaplay-c-web-tasar-m/outputs/eko-hesaplayici/venv/bin/python3.11
+import sys
+from httpx2._main import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())

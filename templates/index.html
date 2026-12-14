@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Eko Aİ — Karbon ayak izini keşfet{% endblock %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span>DAHA YEŞİL BİR YAŞAM MÜMKÜN</div><h1>Dünyaya bıraktığın<br>izi <em>keşfet.</em></h1><p class="hero-lead">Günlük alışkanlıkların gezegenimizi nasıl etkiliyor? Birkaç kısa soruyla karbon ayak izini öğren, değişimi bugünden başlat.</p><a class="button button-dark" href="#hesapla">Hesaplamaya başla <span>↓</span></a><div class="hero-note"><span class="avatars"><i>✳</i><i>↗</i><i>●</i></span><span>Daha bilinçli seçimler için<br><strong>küçük bir başlangıç.</strong></span></div></div>
+  <div class="hero-art" aria-label="Sürdürülebilir yaşam illüstrasyonu"><div class="sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="leaf leaf-one">✳</div><div class="leaf leaf-two">✳</div><div class="art-caption"><span class="caption-icon">↗</span><span><strong>Her seçim bir iz bırakır.</strong><small>İzini tanımak ilk adım.</small></span></div><div class="plant"><span class="stem"></span><i class="leaflet l1"></i><i class="leaflet l2"></i><i class="leaflet l3"></i><i class="leaflet l4"></i><i class="leaflet l5"></i><div class="pot"></div></div></div>
+</section>
+<section class="stats-strip shell"><div><strong>01</strong><span>Fark et</span></div><i></i><div><strong>02</strong><span>Hesapla</span></div><i></i><div><strong>03</strong><span>İyileştir</span></div><p>Değişim, merakla başlar.</p></section>
+<section class="calculator-section" id="hesapla"><div class="shell calc-layout"><div class="calc-intro"><div class="eyebrow"><span class="eyebrow-dot"></span>KENDİ ETKİNİ ÖĞREN</div><h2>İzini hesaplamak<br>sandığından <em>kolay.</em></h2><p>Son bir aydaki yaklaşık tüketimini gir. Her alan için tahmini değerler hazır.</p><div class="privacy-note"><span>✳</span><span><strong>Burada her şey sana özel.</strong><br>Verilerin saklanmaz veya paylaşılmaz.</span></div></div>
+<form class="calc-card" method="post" action="{{ url_for('index') }}#sonuc"><div class="card-head"><div><span class="step-label">ADIM 01 <span>·</span> 02</span><h3>Aylık alışkanlıkların</h3></div><span class="card-leaf">✳</span></div>
+  <label class="field-label" for="electricity"><span class="field-icon electricity-icon">ϟ</span><span class="field-name">Ev elektriği<small>Faturandaki aylık tüketim</small></span><span class="input-wrap"><input id="electricity" name="electricity" type="number" min="0" step="any" value="{{ values.electricity }}" required><span>kWh</span></span></label>
+  <label class="field-label" for="gas"><span class="field-icon gas-icon">♨</span><span class="field-name">Doğal gaz<small>Aylık yaklaşık kullanım</small></span><span class="input-wrap"><input id="gas" name="gas" type="number" min="0" step="any" value="{{ values.gas }}" required><span>m³</span></span></label>
+  <label class="field-label" for="car"><span class="field-icon car-icon">↗</span><span class="field-name">Özel araç<small>Ay boyunca kat edilen mesafe</small></span><span class="input-wrap"><input id="car" name="car" type="number" min="0" step="any" value="{{ values.car }}" required><span>km</span></span></label>
+  <label class="field-label" for="flight"><span class="field-icon flight-icon">✈</span><span class="field-name">Uçak yolculuğu<small>Aylık toplam gidiş-dönüş</small></span><span class="input-wrap"><input id="flight" name="flight" type="number" min="0" step="any" value="{{ values.flight }}" required><span>uçuş</span></span></label>
+  <button class="button button-green submit-button" type="submit">Ayak izimi hesapla <span>↗</span></button><p class="form-footnote">Yaklaşık 30 saniye sürer <span>·</span> Ücretsiz ve anonim</p>
+</form></div></section>
+{% if result %}<section class="result-section shell" id="sonuc"><div class="result-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span>SONUÇLARIN HAZIR</div><h2>Her küçük fark<br><em>önemlidir.</em></h2></div><p>Bu tahmini sonuç, girdiğin aylık alışkanlıklara göre hazırlandı.</p></div><div class="result-grid"><div class="total-card"><span class="result-overline">TAHMİNİ AYLIK ETKİN</span><div class="total-number">{{ result.total }}<small>kg</small></div><p>karbondioksit eşdeğeri</p><div class="result-divider"></div><div class="daily-line"><span>Aylık günlük ortalaman</span><strong>{{ result.per_day }} kg / gün</strong></div></div><div class="breakdown-card"><span class="result-overline">KAYNAKLARA GÖRE DAĞILIM</span>{% set items = [('electricity', 'Ev elektriği', 'ϟ'), ('gas', 'Doğal gaz', '♨'), ('car', 'Özel araç', '↗'), ('flight', 'Uçak yolculuğu', '✈')] %}{% for key, label, icon in items %}<div class="bar-item"><div class="bar-label"><span>{{ icon }} &nbsp;{{ label }}</span><strong>{{ result.breakdown[key]|round(1) }} kg</strong></div><div class="bar-track"><span style="width: {{ (result.breakdown[key] / result.total * 100)|round|int if result.total else 0 }}%"></span></div></div>{% endfor %}<div class="tree-note"><span>✳</span> Bu tahmini miktarı dengelemek için yaklaşık <strong>{{ result.trees }} ağaç-yıl</strong> gerekir.</div></div></div><p class="result-disclaimer">Sonuçlar yaklaşık katsayılarla hesaplanır; gerçek emisyonlar kullanımına ve enerji kaynağına göre değişebilir.</p></section>{% endif %}
+
+<!-- ===== EKO AI ===== -->
+<section class="eko-ai-section" id="eko-ai">
+  <div class="shell">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>EKO AI</div>
+    <h2>Ne kadar yakıt tükettiğini<br>bilmiyor musun? <em>Biz hesaplayalım.</em></h2>
+    <p class="ai-lead">Nerelere gittiğini ve ne kadar uzak olduğunu yaz, senin için tahmini yakıt tüketimini ve karbon ayak izini hesaplayalım.</p>
+    <div class="calc-card ai-card">
+      <textarea id="ai-mesaj" rows="4" maxlength="600" placeholder="Örn: Haftada 5 gün Bornova'dan Alsancak'a arabayla gidiyorum, ayda bir de İzmir–Ankara yapıyorum."></textarea>
+      <button id="ai-gonder" class="button button-green submit-button" type="button">Eko AI ile hesapla <span>↗</span></button>
+      <div id="ai-cevap" class="ai-answer" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eko-ai-section { padding: 70px 0; }
+  .eko-ai-section .ai-lead { max-width: 560px; margin: 12px 0 28px; opacity: .75; }
+  .ai-card { max-width: 760px; }
+  .ai-card textarea {
+    width: 100%; box-sizing: border-box; padding: 14px 16px; margin-bottom: 16px;
+    border: 1px solid rgba(0,0,0,.15); border-radius: 14px; background: transparent;
+    font: inherit; color: inherit; resize: vertical;
+  }
+  .ai-card textarea:focus { outline: 2px solid #9acd32; outline-offset: 1px; }
+  .ai-answer { margin-top: 20px; white-space: pre-wrap; line-height: 1.6; }
+</style>
+
+<script>
+  (function () {
+    const btn = document.getElementById("ai-gonder");
+    const kutu = document.getElementById("ai-cevap");
+    btn.addEventListener("click", async function () {
+      const mesaj = document.getElementById("ai-mesaj").value.trim();
+      if (!mesaj) return;
+      btn.disabled = true;
+      kutu.textContent = "Hesaplanıyor...";
+      try {
+        const res = await fetch("/api/eko-ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mesaj: mesaj }),
+        });
+        const veri = await res.json();
+        kutu.textContent = veri.cevap || veri.hata;
+      } catch (e) {
+        kutu.textContent = "Bağlantı hatası, tekrar dene.";
+      }
+      btn.disabled = false;
+    });
+  })();
+</script>
+<!-- ===== /EKO AI ===== -->
+
+<section class="closing-band"><div class="shell closing-inner"><div class="closing-icon">✳</div><p>Gezegeni tek başına değiştirmek zorunda değilsin.<br><strong>Bugün bir küçük adım yeter.</strong></p><a href="{{ url_for('guide') }}" class="text-link">İlham veren önerileri gör <span>↗</span></a></div></section>
+{% endblock %}
